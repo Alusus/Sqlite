@@ -1,28 +1,28 @@
 import "Srl/Console";
 import "Apm";
-Apm.importPackage("Alusus/Sqlite@0.0");
+Apm.importPackage("Alusus/Sqlite@1.0");
 
 func main {
     use Srl;
-    def sqlite: Sqlite.Db = "mydb.db";
+    var sqlite: Sqlite.Db = "mydb.db";
 
     Console.print("SQLite Version: %s\n", Sqlite.version());
     sqlite.exec("CREATE table teachers(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, section INT)");
 
     sqlite.exec("INSERT INTO teachers VALUES(NULL, 'Mohammed', 1);");
 
-    def cm: Array[Sqlite.Record] = sqlite.exec("SELECT * FROM teachers;");
+    var cm: Array[Sqlite.Record] = sqlite.exec("SELECT * FROM teachers;");
     Console.print("%sROW 0 COLUMN 'NAME': %s\n", Console.Style.BRIGHT, cm(0)("name").buf)
 
-    def keysInd: int = 0;
+    var keysInd: int = 0;
     for , keysInd < cm(0).keys.getLength(), keysInd++ {
         Console.print("%s %s\t|", Console.Style.BRIGHT, cm(0).keys(keysInd).buf)
     };
     Console.print("%s\n", Console.Style.RESET);
 
-    def rowInd: int = 0;
+    var rowInd: int = 0;
     for , rowInd<cm.getLength(), rowInd++ {
-        def colInd: int = 0;
+        var colInd: int = 0;
         for , colInd<cm(rowInd).values.getLength(), colInd++ {
             Console.print(" %s\t|", cm(rowInd).values(colInd).buf)
         };

@@ -28,7 +28,7 @@ module Sqlite {
 
         handler this(key: CharsPtr): String {
             @shared def dummy: String;
-            def arrInd: int = 0;
+            var arrInd: int = 0;
             for , arrInd<this.keys.getLength(), arrInd++
                 if this.keys(arrInd) == key
                     return this.values(arrInd)
@@ -36,15 +36,15 @@ module Sqlite {
         }
 
         handler this.set(key: CharsPtr, value: CharsPtr): Record {
-            def kstr: String = key;
-            def vstr: String = value;
+            var kstr: String = key;
+            var vstr: String = value;
             this.keys.add(kstr);
             this.values.add(vstr);
             return this;
         }
 
         handler this.remove(key: CharsPtr): Bool {
-            def arrInd: int = 0;
+            var arrInd: int = 0;
             for , arrInd<this.keys.getLength(), arrInd++
                 if this.keys(arrInd) == key
                    return this.remove(arrInd)
@@ -73,7 +73,7 @@ module Sqlite {
 
     class Db {
         use Srl;
-        def db: DbHandle = 0;
+        var db: DbHandle = 0;
 
         handler this~init() {
         }
@@ -107,7 +107,7 @@ module Sqlite {
         func _customizedCallback(
             data: ptr, argc: Int, argv: ptr[array[CharsPtr]], azColName: ptr[array[CharsPtr]]
         ): Int {
-            def i: Int = 0;
+            var i: Int = 0;
             def record: Record;
             for , i < argc, i++ {
                 record.set(azColName~cnt(i), argv~cnt(i));

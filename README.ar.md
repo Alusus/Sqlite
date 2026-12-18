@@ -24,7 +24,7 @@ apt install libsqlite3-0
 
 ```
 import "Apm.alusus";
-Apm.importFile("Alusus/Sqlite");
+Apm.importPackage("Alusus/Sqlite@1.0");
 ```
 
 </div>
@@ -56,7 +56,7 @@ this = ptr[array[Char]]
 <div dir=ltr>
 
 ```
-def mydb: Sqlite = "mydb.db";
+var mydb: Sqlite = "mydb.db";
 ```
 
 </div>
@@ -67,13 +67,13 @@ def mydb: Sqlite = "mydb.db";
 <div dir=ltr>
 
 ```
-def sqlite: SQLite3 = "mydb.db";
+var sqlite: SQLite3 = "mydb.db";
 
 sqlite.exec("CREATE table teachers(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, section INT)");
 
 sqlite.exec("INSERT INTO teachers VALUES(NULL, 'Mohammed', 1);");
 
-def cm: Array[ColumnMap] = sqlite.exec("SELECT * FROM teachers;");
+var cm: Array[ColumnMap] = sqlite.exec("SELECT * FROM teachers;");
 Console.print("ROW 0 COLUMN 'NAME': %s\n", cm(0)("name"))
 ```
 

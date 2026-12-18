@@ -16,7 +16,7 @@ import library
 
 ```
 import "Apm.alusus";
-Apm.importFile("Alusus/Sqlite");
+Apm.importPackage("Alusus/Sqlite@1.0");
 ```
 
 ## Methods
@@ -33,19 +33,19 @@ this = ptr[array[Char]]
 init Sqlite with "db" filename:
 
 ```
-def mydb: Sqlite = "mydb.db";
+var mydb: Sqlite = "mydb.db";
 ```
 
 ## Example
 
 ```
-def sqlite: SQLite3 = "mydb.db";
+var sqlite: SQLite3 = "mydb.db";
 
 sqlite.exec("CREATE table teachers(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, section INT)");
 
 sqlite.exec("INSERT INTO teachers VALUES(NULL, 'Mohammed', 1);");
 
-def cm: Array[ColumnMap] = sqlite.exec("SELECT * FROM teachers;");
+var cm: Array[ColumnMap] = sqlite.exec("SELECT * FROM teachers;");
 Console.print("ROW 0 COLUMN 'NAME': %s\n", cm(0)("name"))
 ```
 
